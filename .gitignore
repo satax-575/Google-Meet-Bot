@@ -1,0 +1,87 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+.nyc_output
+
+# Production builds
+build/
+dist/
+.next/
+out/
+
+# Environment variables - NEVER commit these
+.env
+.env.*
+!.env.example
+.env*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Playwright
+playwright-report/
+test-results/
+playwright/.cache/
+/tmp/playwright-google-auth/
+
+# Docker
+*.tar
+
+# Secrets - NEVER commit
+*.pem
+*.key
+service-account*.json
+gcp-credentials.json
+credentials*.json
+cookies.json
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Audio files
+*.wav
+*.mp3
+*.ogg
+*.webm
+
+# Turbo cache
+.turbo/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Firebase
+.firebase/
+apps/frontend/.firebaserc
+apps/frontend/firebase.json
+
+# Bot auth storage
+apps/bot/dist/
+
+# Vercel
+.vercel/
+
+# PDF generation artifacts
+VALIDATION_REPORT.md
+PRODUCTION_DEPLOYMENT_GUIDE.md

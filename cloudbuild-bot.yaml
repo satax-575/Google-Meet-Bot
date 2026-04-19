@@ -1,0 +1,49 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/meet-bot-job:latest'
+      - '-f'
+      - 'apps/bot/Dockerfile'
+      - '.'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/meet-bot-job:latest']
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        BOT_ENV_VARS="NODE_ENV=production,GCP_PROJECT_ID=$PROJECT_ID,PLAYWRIGHT_AUTH_DIR=/tmp/playwright-google-auth"
+        
+        if gcloud run jobs describe "meet-bot-job" --region="asia-south1" &> /dev/null; then
+            gcloud run jobs update "meet-bot-job" \
+                --region="asia-south1" \
+                --image="gcr.io/$PROJECT_ID/meet-bot-job:latest" \
+                --memory=2Gi \
+                --cpu=2 \
+                --max-retries=0 \
+                --task-timeout=3600s \
+                --set-env-vars="$$BOT_ENV_VARS" \
+                --set-secrets="WEBHOOK_SECRET=bot-webhook-secret:latest"
+        else
+            gcloud run jobs create "meet-bot-job" \
+                --region="asia-south1" \
+                --image="gcr.io/$PROJECT_ID/meet-bot-job:latest" \
+                --memory=2Gi \
+                --cpu=2 \
+                --max-retries=0 \
+                --task-timeout=3600s \
+                --set-env-vars="$$BOT_ENV_VARS" \
+                --set-secrets="WEBHOOK_SECRET=bot-webhook-secret:latest"
+        fi
+
+images:
+  - 'gcr.io/$PROJECT_ID/meet-bot-job:latest'
+
+timeout: '1800s'
+options:
+  machineType: 'N1_HIGHCPU_8'
+  logging: CLOUD_LOGGING_ONLY
